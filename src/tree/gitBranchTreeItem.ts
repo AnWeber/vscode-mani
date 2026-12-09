@@ -4,7 +4,9 @@ import { GitBranch } from "../git";
 
 export class GitBranchTreeItem extends vscode.TreeItem {
   public constructor(branch: GitBranch) {
-    super(branch.name);
+    // inside a folder only show the last segment, e.g. `feature-a`
+    super(branch.name.split("/").pop() || branch.name);
+    this.tooltip = branch.name;
     this.iconPath = new vscode.ThemeIcon("git-branch");
     this.contextValue = "branch";
 

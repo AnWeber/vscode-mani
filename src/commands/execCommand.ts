@@ -1,13 +1,13 @@
 import * as vscode from "vscode";
 
 import { errorHandler } from "../decorators";
-import { GitBranch } from "../git";
+import { GitBranch, GitBranchFolder } from "../git";
 import { ManiConfig, ManiProject, ManiStore } from "../mani";
 import { enumTreeItem } from "../tree";
 import { createTerminal } from "../utils";
 import { BaseCommand } from "./baseCommand";
 
-export type ManiArgs = ManiProject | string | GitBranch;
+export type ManiArgs = ManiProject | string | GitBranch | GitBranchFolder;
 
 export class ExecCommand extends BaseCommand<ManiArgs> {
   public constructor(private readonly maniStore: ManiStore) {
@@ -61,7 +61,8 @@ export async function pickArgs(config: ManiConfig, param?: ManiArgs) {
       value: p.name,
       picked:
         param === p ||
-        (param instanceof GitBranch && param.projects.includes(p)),
+        ((param instanceof GitBranch || param instanceof GitBranchFolder) &&
+          param.projects.includes(p)),
     })),
   ];
 
@@ -79,15 +80,20 @@ export async function pickArgs(config: ManiConfig, param?: ManiArgs) {
       return "--all";
     }
     return Object.entries(
-      picked.reduce((prev, curr) => {
-        if (curr.args) {
-          if (!prev[curr.args]) {
-            prev[curr.args] = [];
+      picked.reduce(
+        (prev, curr) => {
+          if (curr.args) {
+            if (!prev[curr.args]) {
+              prev[curr.args] = [];
+            }
+            if (curr.value) {
+              prev[curr.args].push(curr.value);
+            }
           }
-          curr.value && prev[curr.args].push(curr.value);
-        }
-        return prev;
-      }, {} as Record<string, Array<string>>)
+          return prev;
+        },
+        {} as Record<string, Array<string>>
+      )
     )
       .map(([key, value]) => {
         const argsBuilder = [key];

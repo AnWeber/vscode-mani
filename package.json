@@ -1,7 +1,7 @@
 {
     "name": "mani",
     "publisher": "anweber",
-    "version": "2.0.0",
+    "version": "2.1.0",
     "description": "manage projects using mani",
     "displayName": "mani - Project Manager",
     "main": "dist/extension.js",
@@ -263,6 +263,19 @@
                     "when": "view == maniProjects && viewItem == branch"
                 },
                 {
+                    "command": "mani.addWorkspaceFolder",
+                    "when": "view == maniProjects && viewItem == branchFolder",
+                    "group": "inline"
+                },
+                {
+                    "command": "mani.addWorkspaceFolder",
+                    "when": "view == maniProjects && viewItem == branchFolder"
+                },
+                {
+                    "command": "mani.exec",
+                    "when": "view == maniProjects && viewItem == branchFolder"
+                },
+                {
                     "command": "mani.openJira",
                     "when": "view == maniProjects && viewItem == branch && config.mani.jiraUrl"
                 }
@@ -360,25 +373,21 @@
         "start": "npm run build -- --watch",
         "tsc": " tsc --noEmit",
         "lockfile-lint": "lockfile-lint --path package-lock.json --validate-https --allowed-hosts npm --validate-checksum --validate-integrity",
-        "eslint": "eslint src --ext ts --fix",
-        "lint": "npm run tsc && npm run lockfile-lint && npm run eslint"
+        "oxlint": "oxlint src",
+        "lint": "npm run tsc && npm run lockfile-lint && npm run oxlint"
     },
     "devDependencies": {
-        "@types/node": "^22.12.0",
+        "@types/node": "^22.20.7",
         "@types/vscode": "1.75.0",
-        "@typescript-eslint/eslint-plugin": "^7.18.0",
-        "@typescript-eslint/parser": "^7.18.0",
-        "esbuild": "^0.25.0",
-        "eslint": "^8.57.1",
-        "eslint-config-prettier": "^10.0.1",
-        "eslint-plugin-simple-import-sort": "^12.1.1",
-        "lockfile-lint": "^4.14.0",
-        "typescript": "^5.7.3"
+        "esbuild": "^0.28.2",
+        "lockfile-lint": "^5.1.1",
+        "oxlint": "^1.97.0",
+        "typescript": "^7.0.2"
     },
     "dependencies": {
-        "yaml": "^2.7.0"
+        "yaml": "^2.9.1"
     },
     "volta": {
-        "node": "20.10.0"
+        "node": "22.13.0"
     }
 }

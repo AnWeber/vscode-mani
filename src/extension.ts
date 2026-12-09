@@ -22,29 +22,27 @@ import { registerManiSchemas } from "./schemas";
 import { ProjectTreeDataProvider } from "./tree";
 
 export async function activate(
-  context: vscode.ExtensionContext
+  context: vscode.ExtensionContext,
 ): Promise<void> {
   const maniStore = new ManiStore();
   const gitStore = new GitStore(maniStore);
 
   context.subscriptions.push(
-    ...[
-      initOutputChannel(),
-      new AddTagsCommand(maniStore),
-      new AddTagToProjectsCommand(maniStore),
-      new AddWorkspaceFolderCommand(maniStore),
-      new AutoDiscoverCommand(maniStore),
-      new EditConfigCommand(maniStore),
-      new ExecCommand(maniStore),
-      new HideProjectCommand(maniStore),
-      new OpenFolderCommand(maniStore),
-      new OpenGitCommand(maniStore),
-      new OpenJiraCommand(),
-      new OpenTerminalCommand(maniStore),
-      new RunTaskCommand(maniStore),
-      new ProjectTreeDataProvider(maniStore, gitStore),
-      new SetIconCommand(maniStore),
-    ]
+    initOutputChannel(),
+    new AddTagsCommand(maniStore),
+    new AddTagToProjectsCommand(maniStore),
+    new AddWorkspaceFolderCommand(maniStore),
+    new AutoDiscoverCommand(maniStore),
+    new EditConfigCommand(maniStore),
+    new ExecCommand(maniStore),
+    new HideProjectCommand(maniStore),
+    new OpenFolderCommand(maniStore),
+    new OpenGitCommand(maniStore),
+    new OpenJiraCommand(),
+    new OpenTerminalCommand(maniStore),
+    new RunTaskCommand(maniStore),
+    new ProjectTreeDataProvider(maniStore, gitStore),
+    new SetIconCommand(maniStore),
   );
 
   await registerManiSchemas();

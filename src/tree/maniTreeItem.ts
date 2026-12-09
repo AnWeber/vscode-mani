@@ -1,6 +1,6 @@
 import { Command } from "vscode";
 
-import { GitBranch } from "../git";
+import { GitBranch, GitBranchFolder } from "../git";
 import { ManiConfig, ManiProject, ManiTask } from "../mani";
 
 export type EnumTreeItemType = {
@@ -53,5 +53,6 @@ export type ManiTreeItem =
   | ManiTask
   | ManiConfig
   | GitBranch
+  | GitBranchFolder
   | string
   | EnumTreeItemType;

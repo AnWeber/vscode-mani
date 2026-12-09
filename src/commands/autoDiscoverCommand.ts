@@ -33,7 +33,7 @@ export class AutoDiscoverCommand extends BaseCommand {
       const basePath = vscode.Uri.joinPath(config.uri, "..");
       const projects = config.getAllProjects();
       const newProjects = await this.findGitProjects(basePath, (uri) =>
-        projects.every((project) => !equalsPath(uri, project.uri))
+        projects.every((project) => !equalsPath(uri, project.uri)),
       );
 
       const originalConfig = config.raw;
@@ -82,12 +82,12 @@ export class AutoDiscoverCommand extends BaseCommand {
 
   private async findGitProjects(
     basePath: vscode.Uri,
-    predicate?: (uri: vscode.Uri) => boolean
+    predicate?: (uri: vscode.Uri) => boolean,
   ): Promise<Record<string, Project>> {
     const projects: Array<Project> = [];
     const pattern = new vscode.RelativePattern(basePath, "**/.git/HEAD");
 
-    const files = await vscode.workspace.findFiles(pattern, null);
+    const files = await vscode.workspace.findFiles(pattern);
 
     if (files.length > 0) {
       const newFiles = files
@@ -108,11 +108,14 @@ export class AutoDiscoverCommand extends BaseCommand {
         projects.push(project);
       }
     }
-    return projects.reduce((prev, curr) => {
-      if (curr.path) {
-        prev[basename(curr.path)] = curr;
-      }
-      return prev;
-    }, {} as Record<string, Project>);
+    return projects.reduce(
+      (prev, curr) => {
+        if (curr.path) {
+          prev[basename(curr.path)] = curr;
+        }
+        return prev;
+      },
+      {} as Record<string, Project>,
+    );
   }
 }

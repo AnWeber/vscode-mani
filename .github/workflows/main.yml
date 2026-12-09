@@ -10,19 +10,15 @@ on:
     - cron: "0 0 * * 1"
 jobs:
   build:
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest]
-        language: ["javascript"]
-    runs-on: ${{ matrix.os }}
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v2
+        uses: actions/checkout@v7
       - name: Install Node.js
-        uses: actions/setup-node@v2
+        uses: actions/setup-node@v7
         with:
-          node-version: 16
-      - run: npm install
+          node-version: 22
+          cache: npm
+      - run: npm ci
       - run: npm run lint
       - run: npm run build

@@ -1,5 +1,16 @@
 # CHANGELOG
 
+# [2.1.0] (09.12.2026)
+
+# Features
+- group Git branches into folders by their `/` prefix (e.g. `features/feature-a` and `features/feature-b` are shown under `features`)
+- add `Add to workspace` and `Exec` for branch folders
+
+# Maintenance
+- migrate linting to oxlint (removed ESLint and Prettier)
+- update dependencies (TypeScript 6, esbuild 0.28)
+- update GitHub Actions and use Node 22 in CI
+
 # [2.0.0] (29.01.2024)
 
 # Features

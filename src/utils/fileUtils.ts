@@ -5,7 +5,7 @@ export async function parseYaml<T>(uri: vscode.Uri): Promise<T | undefined> {
   try {
     const content = await readFile(uri);
     return parse(content);
-  } catch (err) {
+  } catch {
     return undefined;
   }
 }
@@ -59,7 +59,6 @@ export function equalsPath(uri1: vscode.Uri | undefined, uri2: vscode.Uri) {
 
 export async function findFiles(
   uri: vscode.Uri,
-  exclude: Array<string>,
   ...files: Array<string>
 ): Promise<vscode.Uri | undefined> {
   const dirFiles = await vscode.workspace.fs.readDirectory(uri);
@@ -72,7 +71,6 @@ export async function findFiles(
     if (type === vscode.FileType.Directory) {
       const childUri = await findFiles(
         vscode.Uri.joinPath(uri, file),
-        exclude,
         ...files
       );
       if (childUri) {

@@ -7,3 +7,7 @@ updates:
     allowed_updates:
       - match:
           dependency_type: production
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: "weekly"

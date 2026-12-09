@@ -1,10 +1,11 @@
 import * as vscode from "vscode";
 
-import { GitBranch, GitStore } from "../git";
+import { GitBranch, GitBranchFolder, GitStore } from "../git";
 import { ManiConfig, ManiProject, ManiStore, ManiTask } from "../mani";
 import { getConfig } from "../utils";
 import { ConfigTreeItem } from "./configTreeItem";
 import { EnumTreeItem } from "./enumTreeItem";
+import { GitBranchFolderTreeItem } from "./gitBranchFolderTreeItem";
 import { GitBranchTreeItem } from "./gitBranchTreeItem";
 import { enumTreeItem, ManiTreeItem } from "./maniTreeItem";
 import { ProjectTreeItem } from "./projectTreeItem";
@@ -80,7 +81,12 @@ export class ProjectTreeDataProvider
     if (element === enumTreeItem.Branches) {
       const branches = await this.gitStore.getBranches();
       const hideBranches = getConfig().get("branchView.hiddenByName");
-      return branches.filter((b) => !hideBranches?.includes(b.name));
+      return GitBranchFolder.buildTree(
+        branches.filter((b) => !hideBranches?.includes(b.name))
+      );
+    }
+    if (element instanceof GitBranchFolder) {
+      return element.children;
     }
     if (element instanceof GitBranch) {
       return element.projects;
@@ -130,6 +136,9 @@ export class ProjectTreeDataProvider
     }
     if (element instanceof GitBranch) {
       return new GitBranchTreeItem(element);
+    }
+    if (element instanceof GitBranchFolder) {
+      return new GitBranchFolderTreeItem(element);
     }
     return new EnumTreeItem(element);
   }

@@ -31,12 +31,10 @@ export class AddTagsCommand extends BaseCommand<ManiProject> {
     config: ManiConfig,
     project: ManiProject
   ): Promise<Array<string> | undefined> {
-    const tagQuickPickItems = [
-      ...config.getAllTags().map((tag) => ({
+    const tagQuickPickItems = config.getAllTags().map((tag) => ({
         label: tag,
         picked: project.tags.includes(tag),
-      })),
-    ];
+      }));
 
     const disposables: Array<vscode.Disposable> = [];
 
@@ -95,5 +93,7 @@ export async function writeTagsToYaml(
 ) {
   project.raw.tags = tags;
   const saveConfig = config.getConfigForProject(project);
-  saveConfig && (await writeYaml(saveConfig.uri, saveConfig.raw));
+  if (saveConfig) {
+    await writeYaml(saveConfig.uri, saveConfig.raw);
+  }
 }

@@ -1,7 +1,7 @@
 import { Uri, workspace } from "vscode";
 
 import { errorHandler } from "../decorators";
-import { GitBranch } from "../git";
+import { GitBranch, GitBranchFolder } from "../git";
 import { ManiProject, ManiStore } from "../mani";
 import { BaseCommand } from "./baseCommand";
 import { pickProject } from "./openFolderCommand";
@@ -12,7 +12,7 @@ export class AddWorkspaceFolderCommand extends BaseCommand<ManiProject> {
   }
   @errorHandler()
   protected async execute(
-    arg?: ManiProject | string | GitBranch
+    arg?: ManiProject | string | GitBranch | GitBranchFolder
   ): Promise<void> {
     if (typeof arg === "string") {
       const config = await this.maniStore.getManiConfig();
@@ -24,7 +24,7 @@ export class AddWorkspaceFolderCommand extends BaseCommand<ManiProject> {
       }
       return;
     }
-    if (arg instanceof GitBranch) {
+    if (arg instanceof GitBranch || arg instanceof GitBranchFolder) {
       this.addToWorkspace(arg.projects);
       return;
     }

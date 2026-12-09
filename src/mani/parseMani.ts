@@ -48,7 +48,9 @@ async function parseImports(
       })
     );
     for (const importConfig of importConfigs) {
-      importConfig && maniConfig.imports.push(importConfig);
+      if (importConfig) {
+        maniConfig.imports.push(importConfig);
+      }
     }
   }
 }

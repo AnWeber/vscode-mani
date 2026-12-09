@@ -8,9 +8,8 @@ const SchemaName = "mani";
 
 export async function registerManiSchemas(): Promise<void> {
   try {
-    const yamlExtension = await vscode.extensions.getExtension(
-      "redhat.vscode-yaml"
-    );
+    const yamlExtension =
+      await vscode.extensions.getExtension("redhat.vscode-yaml");
     if (yamlExtension && !yamlExtension?.isActive) {
       await yamlExtension.activate();
     }
