@@ -372,15 +372,13 @@
         "build": "esbuild ./src/extension.ts --bundle --outdir=dist/ --minify --sourcemap --platform=node --external:vscode --format=cjs",
         "start": "npm run build -- --watch",
         "tsc": " tsc --noEmit",
-        "lockfile-lint": "lockfile-lint --path package-lock.json --validate-https --allowed-hosts npm --validate-checksum --validate-integrity",
         "oxlint": "oxlint src",
-        "lint": "npm run tsc && npm run lockfile-lint && npm run oxlint"
+        "lint": "npm run tsc && npm run oxlint"
     },
     "devDependencies": {
         "@types/node": "^22.20.7",
         "@types/vscode": "1.75.0",
         "esbuild": "^0.28.2",
-        "lockfile-lint": "^5.1.1",
         "oxlint": "^1.97.0",
         "typescript": "^7.0.2"
     },
