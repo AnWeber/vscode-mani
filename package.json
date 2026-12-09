@@ -387,5 +387,8 @@
     },
     "volta": {
         "node": "22.13.0"
+    },
+    "allowScripts": {
+        "esbuild@0.28.2": true
     }
 }
